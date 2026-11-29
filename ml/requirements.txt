@@ -1,0 +1,5 @@
+tensorflow>=2.17,<3
+numpy>=1.26
+scikit-learn>=1.5
+seqeval>=1.2
+pytest>=8
