@@ -1,0 +1,5 @@
+{"text": "Remind me to submit my assignment tomorrow at 3 PM", "intent": "set_reminder", "slots": {"task": "submit my assignment", "date": "tomorrow", "time": "3 PM"}}
+{"text": "Remind me to submit my assignment at 5 PM", "intent": "set_reminder", "slots": {"task": "submit my assignment", "time": "5 PM"}}
+{"text": "Remind me to call John", "intent": "set_reminder", "slots": {"task": "call John"}}
+{"text": "Wake me up at 7 AM", "intent": "set_alarm", "slots": {"time": "7 AM"}}
+{"text": "Start a timer for 20 minutes", "intent": "start_timer", "slots": {"duration": "20 minutes"}}

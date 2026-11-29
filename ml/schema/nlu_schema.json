@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "max_tokens": 32,
+  "tagging": "BIO",
+  "slots": [
+    "task", "date", "time", "recurrence", "note", "query",
+    "duration", "label", "app", "period"
+  ],
+  "intents": [
+    { "id": "create_task",     "required": ["task"],     "optional": ["date", "time", "recurrence"] },
+    { "id": "set_reminder",    "required": ["task", "time"], "optional": ["date", "recurrence"] },
+    { "id": "complete_task",   "required": ["task"],     "optional": [] },
+    { "id": "delete_task",     "required": ["task"],     "optional": [] },
+    { "id": "list_tasks",      "required": [],           "optional": ["date"] },
+    { "id": "add_note",        "required": ["note"],     "optional": [] },
+    { "id": "search_notes",    "required": ["query"],    "optional": [] },
+    { "id": "set_alarm",       "required": ["time"],     "optional": ["date", "label", "recurrence"] },
+    { "id": "cancel_alarm",    "required": ["time"],     "optional": [] },
+    { "id": "start_timer",     "required": ["duration"], "optional": ["label"] },
+    { "id": "cancel_timer",    "required": [],           "optional": ["label"] },
+    { "id": "start_stopwatch", "required": [],           "optional": [] },
+    { "id": "stop_stopwatch",  "required": [],           "optional": [] },
+    { "id": "query_usage",     "required": [],           "optional": ["app", "period"] },
+    { "id": "out_of_domain",   "required": [],           "optional": [] }
+  ]
+}

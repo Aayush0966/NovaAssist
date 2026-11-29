@@ -1,0 +1,28 @@
+# Gradle and Android
+.gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Python / ML
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+ml/artifacts/
+ml/runs/

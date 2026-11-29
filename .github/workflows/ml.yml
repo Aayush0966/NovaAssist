@@ -1,0 +1,36 @@
+name: ML
+
+on:
+  push:
+    branches: [main]
+    paths: ["ml/**"]
+  pull_request:
+    paths: ["ml/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check samples against the schema
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          schema = json.loads(pathlib.Path("ml/schema/nlu_schema.json").read_text())
+          intents = {i["id"] for i in schema["intents"]}
+          slots = set(schema["slots"])
+          for path in pathlib.Path("ml/data").glob("*.jsonl"):
+              for n, line in enumerate(path.read_text().splitlines(), 1):
+                  row = json.loads(line)
+                  where = f"{path}:{n}"
+                  assert row["intent"] in intents, f"{where}: unknown intent {row['intent']}"
+                  for name, value in row["slots"].items():
+                      assert name in slots, f"{where}: unknown slot {name}"
+                      assert value in row["text"], f"{where}: slot {name} is not a substring"
+          print("ok")
+          PY
