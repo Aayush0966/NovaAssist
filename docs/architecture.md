@@ -1,62 +1,51 @@
 # Architecture
 
-## Module graph
+## Layers
 
 ```
-app
- ├── feature:home, tasks, notes, clock, usage ──> core:domain, core:designsystem
- ├── feature:assistant ─────────────────────────> core:nlu, core:domain, core:designsystem
- ├── core:ml ───> core:nlu ───> core:domain ───> core:model
- ├── core:data ─────────────────> core:domain
- └── core:system ───────────────> core:domain
+src/app/ (screens) ─────────────┐
+                                ├──> src/actions/ActionController ──> ports (interfaces)
+src/nlu/ (text -> intent+slots) ┘                                       │
+                                                                        ├── SQLite repositories
+                                                                        ├── Scheduler (notifications)
+                                                                        └── Usage stats (native module)
 ```
 
-`core:model`, `core:domain` and `core:nlu` are plain Kotlin (JVM) modules. They hold the
-logic worth unit testing and run their tests without an emulator. Everything that touches
-the Android framework sits in `core:data`, `core:system`, `core:ml` or a feature module.
+`ActionController` depends only on the interfaces in `src/actions/ports.ts`. Real
+implementations wrap expo-sqlite, expo-notifications and a local native module; tests pass
+in-memory fakes.
 
 ## One action layer
 
-`ActionController` is the only writer. A tap on "Add task" and the sentence "remind me to
-call John at 6" end in the same `createTask` call:
-
-```
-UI:        TasksViewModel.onAdd(title, due)       ─┐
-                                                    ├─> ActionController.createTask(...)
-Assistant: NLU -> set_reminder{task, time} -> map  ─┘
-```
-
-This is what makes the touch and voice parity in the evaluation checkable: each intent in
-`ml/schema/nlu_schema.json` maps to one `ActionController` function.
-
-## Dependency wiring
-
-There is no DI framework. The `Application` builds one `AppGraph` (see `core/domain`) and
-ViewModel factories read it from `AppGraphOwner`. With around a dozen long-lived objects, a
-hand-written graph is shorter than the framework setup and keeps the report readable.
+A tap on "Add task" and the sentence "remind me to call John at 6" end in the same
+`createTask` call. Each intent in `ml/schema/nlu_schema.json` maps to one `ActionController`
+method, which makes touch and voice parity checkable.
 
 ## Assistant flow
 
-1. Speech: `SpeechRecognizer`, using the on-device recognizer on Android 12+ where the
-   system offers one. Typed input is always available.
-2. `NluEngine.parse(text)` returns intent, confidence and slot spans. The TFLite engine is
-   used when `assets/nlu/model.tflite` exists, otherwise the rule-based baseline.
-3. Below the confidence threshold the result becomes `out_of_domain` and the assistant
-   says what it can do instead.
+1. Speech: expo-speech-recognition, asking for on-device recognition where the system
+   offers it. Typed input is always available.
+2. `NluEngine.parse(text)` returns intent, confidence and slot spans. The TFLite engine
+   (react-native-fast-tflite) is used once `assets/nlu/model.tflite` exists, otherwise a
+   rule-based baseline.
+3. Below the confidence threshold the result becomes `out_of_domain`.
 4. If a required slot is missing (see `required` in the schema), the assistant asks for it
    and keeps the partial command until the answer arrives.
-5. Slot text is resolved into values ("tomorrow at 10" to a date and time) and the matching
-   `ActionController` function runs.
+5. Slot text is resolved into values ("tomorrow at 10" to a date) and the matching
+   `ActionController` method runs.
 
-## Scheduling and permissions
+## Platform notes
 
-| Need | API | Permission |
+| Need | Library | Notes |
 |---|---|---|
-| Alarms, timed reminders | `AlarmManager` | `SCHEDULE_EXACT_ALARM` on Android 12+, checked before each call; inexact fallback when denied |
-| Notifications | `NotificationManager` | `POST_NOTIFICATIONS` on Android 13+ |
-| Restore after reboot | `BOOT_COMPLETED` receiver | `RECEIVE_BOOT_COMPLETED` |
-| Usage dashboard | `UsageStatsManager` | `PACKAGE_USAGE_STATS`, granted by the user in system settings |
-| Voice input | `SpeechRecognizer` | `RECORD_AUDIO` |
+| Storage | expo-sqlite | One local database file |
+| Reminders, alarms, timer ends | expo-notifications | Exact timing on Android 12+ needs `SCHEDULE_EXACT_ALARM` |
+| Voice input | expo-speech-recognition | Microphone and speech permissions declared in `app.json` |
+| Model inference | react-native-fast-tflite | `.tflite` bundled as an asset through `metro.config.js` |
+| Usage dashboard | Local Expo module, to be written | Wraps Android `UsageStatsManager`; needs `PACKAGE_USAGE_STATS`, granted in system settings. Not available on iOS |
 
-Permissions are added to the manifest together with the code that uses them.
-`android.permission.INTERNET` is never declared.
+## Offline guarantee
+
+React Native release builds still declare `android.permission.INTERNET`, and development
+builds need it to reach Metro. To meet the zero-network target, add a config plugin that
+removes the permission from release builds only, then check the release APK in CI.
