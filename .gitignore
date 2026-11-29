@@ -1,18 +1,37 @@
-# Gradle and Android
-.gradle/
-build/
-local.properties
-captures/
-.externalNativeBuild/
-.cxx/
-*.apk
-*.aab
-*.keystore
-*.jks
+# Dependencies
+node_modules/
 
-# IDEs
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Generated native projects (Continuous Native Generation)
+/ios
+/android
+
+# Native signing
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro and logs
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.tsbuildinfo
+
+# Local env
+.env*.local
+
+# Editors and OS
 .idea/
-*.iml
 .vscode/
 .DS_Store
 

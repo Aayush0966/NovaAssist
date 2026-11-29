@@ -20,7 +20,7 @@ Dial: ENERGY 1 / RHYTHM 1 / MOTION 1
 
 ## Constraints that already apply
 
-- Fonts must be bundled in the APK. Downloadable fonts need the network.
+- Fonts are bundled with the app (expo-font with local files). Fetching fonts at runtime needs the network.
 - Touch targets are at least 48dp.
 - Text contrast meets WCAG AA in both themes: 4.5:1 for body text, 3:1 for large text.
 - Every screen has an empty, loading and error state.
