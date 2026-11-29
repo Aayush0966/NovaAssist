@@ -2,6 +2,6 @@
 
 ## How it was checked
 
-- [ ] `./gradlew test` passes
-- [ ] Touched screens tried in light and dark theme
-- [ ] No new network permission or online dependency
+- [ ] `npm run typecheck` passes
+- [ ] Touched screens tried in light and dark mode on a development build
+- [ ] No new dependency that calls a server

@@ -1,63 +1,60 @@
 # NovaAssist
 
-An offline personal productivity app for Android. Tasks, reminders, notes, alarms, timers
-and phone usage live in one app, and each of them can also be driven by a typed or spoken
-command that a custom on-device model parses. Nothing leaves the phone: the app does not
-request the internet permission.
+An offline personal productivity app built with Expo. Tasks, reminders, notes, alarms,
+timers and phone usage live in one app, and each of them can also be driven by a typed or
+spoken command that a custom on-device model parses. Commands are processed on the phone
+and nothing is sent to a server.
 
-> Status: project scaffold. The module layout, build setup, domain model and NLU contract
-> are in place. Screens, persistence and the trained model are still to be built.
+> Status: project scaffold. Navigation, shared types, the action layer contract and the NLU
+> schema are in place. Screens, storage and the trained model are still to be built.
 
 ## How it fits together
 
 ```
  Touch UI ──────────────────────┐
-                                ├──> ActionController ──> Room, AlarmManager, UsageStatsManager
+                                ├──> ActionController ──> SQLite, notifications, usage stats
  Voice / text ──> NLU model ────┘
                  (intent + slots)
 ```
 
-The model only turns an utterance into an intent and its slots. The action itself runs
-through the same `ActionController` function a button tap would call, so the assistant can
-never do something the UI cannot. Details in [docs/architecture.md](docs/architecture.md).
+The model only turns an utterance into an intent and its slots. The action runs through the
+same `ActionController` method a button tap calls, so the assistant can never do something
+the UI cannot. Details in [docs/architecture.md](docs/architecture.md).
 
 ## Repository layout
 
 | Path | What lives there |
 |---|---|
-| `app/` | Application entry point, navigation, dependency wiring |
-| `core/model/` | Plain Kotlin data types: tasks, notes, alarms, timers, usage |
-| `core/domain/` | Repository contracts, `ActionController`, timers |
-| `core/nlu/` | NLU engine contract, tokenizer, slot resolution, clarification dialog |
-| `core/ml/` | TensorFlow Lite (LiteRT) runtime for the trained model |
-| `core/data/` | Room database |
-| `core/system/` | AlarmManager, notifications, UsageStatsManager, SpeechRecognizer |
-| `core/designsystem/` | Theme and shared Compose components |
-| `feature/*` | One module per screen: home, tasks, notes, clock, usage, assistant |
+| `src/app/` | Screens and navigation (Expo Router) |
+| `src/actions/` | `ActionController` and the storage and scheduling interfaces it uses |
+| `src/model/` | Shared types: tasks, notes, alarms, timers, usage |
+| `src/nlu/` | NLU engine contract, typed from the shared schema |
+| `assets/nlu/` | Exported `.tflite` model, vocabulary and labels (not trained yet) |
 | `ml/` | Dataset, training and TFLite export ([ml/README.md](ml/README.md)) |
-| `build-logic/` | Gradle convention plugins shared by every module |
 | `docs/` | Proposal and architecture notes |
 
 ## Requirements
 
-- JDK 17 or newer
-- Android SDK with platform 36
+- Node.js 20 or newer
+- Android Studio with an emulator or a USB device, for the development build
 - Python 3.11 or newer for the `ml/` pipeline
 
-## Build
+## Run
 
 ```bash
-./gradlew assembleDebug
+npm install
 ```
 
 ```bash
-./gradlew test
+npx expo run:android
 ```
+
+Expo Go cannot load this app because it uses native modules outside the Expo Go bundle.
 
 ## Tech stack
 
-Kotlin, Jetpack Compose, Material 3, Room, AlarmManager, UsageStatsManager, SpeechRecognizer,
-LiteRT (TensorFlow Lite). Training uses Python and TensorFlow/Keras.
+Expo SDK 58, React Native, TypeScript, Expo Router, expo-sqlite, expo-notifications,
+expo-speech-recognition, react-native-fast-tflite. Training uses Python and TensorFlow/Keras.
 
 ## Working with AI agents
 

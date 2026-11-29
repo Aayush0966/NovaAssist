@@ -5,11 +5,11 @@ Training happens in Google Colab or locally; the Android app only consumes the e
 
 ## Contract with the app
 
-`schema/nlu_schema.json` is the single list of intents and slots. The Kotlin side in
-`core/nlu` and this pipeline both read from it, so a renamed intent breaks one build
+`schema/nlu_schema.json` is the single list of intents and slots. The app (`src/nlu/types.ts`)
+and this pipeline both read from it, so a renamed intent breaks one build
 instead of silently mislabelling commands.
 
-The export step writes three files into `app/src/main/assets/nlu/`:
+The export step writes three files into `assets/nlu/`:
 
 | File | Contents |
 |---|---|
