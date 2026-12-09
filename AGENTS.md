@@ -25,8 +25,9 @@ Native API, check the `expo` major version in `package.json` and read the matchi
 
 - Add packages with `npx expo install <package>`, not `npm install`, so versions match the SDK.
 - `ios/` and `android/` are generated. Never edit them by hand; use `app.json` and config plugins.
-- The app uses native modules (SQLite, notifications, speech, TFLite), so it runs in a
-  development build, not Expo Go: `npx expo run:android`.
+- The starter runs in Expo Go. Once a library outside the Expo Go bundle is added (speech
+  recognition, TFLite), switch to a development build: `npx expo install expo-dev-client`,
+  then `npx expo run:android`.
 - Run `npm run typecheck` and `npm run lint` before declaring work done.
 
 ## antislop

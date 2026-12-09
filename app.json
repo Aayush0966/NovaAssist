@@ -14,32 +14,21 @@
     "android": {
       "package": "com.novaassist",
       "adaptiveIcon": {
-        "backgroundColor": "#FFFFFF",
+        "backgroundColor": "#F7F6F2",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "permissions": [
-        "android.permission.POST_NOTIFICATIONS",
-        "android.permission.SCHEDULE_EXACT_ALARM",
-        "android.permission.RECEIVE_BOOT_COMPLETED",
-        "android.permission.RECORD_AUDIO"
-      ]
+      }
     },
     "plugins": [
-      "expo-router",
-      "expo-sqlite",
-      "expo-notifications",
-      [
-        "expo-speech-recognition",
-        {
-          "microphonePermission": "NovaAssist uses the microphone to hear spoken commands.",
-          "speechRecognitionPermission": "NovaAssist turns spoken commands into text on this device."
-        }
-      ]
+      "expo-router"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
     }
   }
 }

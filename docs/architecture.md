@@ -36,6 +36,8 @@ method, which makes touch and voice parity checkable.
 
 ## Platform notes
 
+Planned libraries, added with the feature that needs them:
+
 | Need | Library | Notes |
 |---|---|---|
 | Storage | expo-sqlite | One local database file |

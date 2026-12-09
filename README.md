@@ -5,8 +5,8 @@ timers and phone usage live in one app, and each of them can also be driven by a
 spoken command that a custom on-device model parses. Commands are processed on the phone
 and nothing is sent to a server.
 
-> Status: project scaffold. Navigation, shared types, the action layer contract and the NLU
-> schema are in place. Screens, storage and the trained model are still to be built.
+> Status: starter. One home screen, shared types, the action layer contract and the NLU
+> schema are in place. Storage, the other screens and the trained model come next.
 
 ## How it fits together
 
@@ -26,6 +26,7 @@ the UI cannot. Details in [docs/architecture.md](docs/architecture.md).
 | Path | What lives there |
 |---|---|
 | `src/app/` | Screens and navigation (Expo Router) |
+| `src/theme/` | Colour tokens for light and dark mode, spacing scale |
 | `src/actions/` | `ActionController` and the storage and scheduling interfaces it uses |
 | `src/model/` | Shared types: tasks, notes, alarms, timers, usage |
 | `src/nlu/` | NLU engine contract, typed from the shared schema |
@@ -36,25 +37,34 @@ the UI cannot. Details in [docs/architecture.md](docs/architecture.md).
 ## Requirements
 
 - Node.js 20 or newer
-- Android Studio with an emulator or a USB device, for the development build
+- An Android phone, with either the Expo Go app or USB debugging turned on
 - Python 3.11 or newer for the `ml/` pipeline
 
-## Run
+## Run on your phone
 
 ```bash
 npm install
 ```
 
+With Expo Go (phone and laptop on the same Wi-Fi): start the dev server and scan the QR code
+with Expo Go.
+
+```bash
+npx expo start
+```
+
+Over USB (needs Android Studio's SDK and USB debugging): this builds the app, installs it on
+the connected phone and opens it.
+
 ```bash
 npx expo run:android
 ```
 
-Expo Go cannot load this app because it uses native modules outside the Expo Go bundle.
-
 ## Tech stack
 
-Expo SDK 58, React Native, TypeScript, Expo Router, expo-sqlite, expo-notifications,
-expo-speech-recognition, react-native-fast-tflite. Training uses Python and TensorFlow/Keras.
+Expo SDK 58, React Native, TypeScript, Expo Router. Planned: expo-sqlite, expo-notifications,
+expo-speech-recognition and react-native-fast-tflite, added as each feature lands. Training
+uses Python and TensorFlow/Keras.
 
 ## Working with AI agents
 
