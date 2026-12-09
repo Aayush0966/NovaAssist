@@ -8,6 +8,11 @@ and nothing is sent to a server.
 > Status: starter. One home screen, shared types, the action layer contract and the NLU
 > schema are in place. Storage, the other screens and the trained model come next.
 
+<p>
+  <img src="docs/screenshots/home-light.png" alt="Home screen in light mode: today's date, an empty Today section, and the modules coming soon with example commands" width="260">
+  <img src="docs/screenshots/home-dark.png" alt="The same home screen in dark mode" width="260">
+</p>
+
 ## How it fits together
 
 ```
