@@ -1,7 +1,7 @@
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { fontFiles } from '@/theme/tokens';
+import { color, fontFiles } from '@/theme/tokens';
 
 export default function RootLayout() {
   const [loaded, error] = useFonts(fontFiles);
@@ -10,7 +10,7 @@ export default function RootLayout() {
 
   return (
     <>
-      <Stack screenOptions={{ headerTitle: 'NovaAssist' }} />
+      <Stack screenOptions={{ headerTitle: 'NovaAssist', contentStyle: { backgroundColor: color.paper } }} />
       <StatusBar style="auto" />
     </>
   );

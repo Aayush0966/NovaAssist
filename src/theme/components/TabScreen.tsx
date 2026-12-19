@@ -27,14 +27,24 @@ export function TabScreen({ tab, title, subtitle, fab, children }: Props) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   // Explicit sizes: Android drew these at pixel size (1170 dp) with width '100%' + aspectRatio.
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const shift = Math.max(0, insets.top - DESIGN_STATUS_BAR);
   const navBottom = Math.max(size.nav.bottom, insets.bottom + space.md);
   const fabBottom = navBottom + size.nav.height + space.md;
 
   return (
     <View style={styles.screen}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: navBottom + size.nav.height + space.md }]}>
+      {/* No bottom inset after the footer art: the hills end flush with the screen
+          bottom (nav/FAB float over them), so there is no empty space to scroll
+          into past the design. Overscroll is off so the black window background
+          behind the app can never show. */}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={[styles.content, { minHeight: height }]}
+        overScrollMode="never"
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={{ minHeight: width / HEADER_RATIO + shift }}>
           <Image source={art[tab].header} style={[styles.header, { width, height: width / HEADER_RATIO }]} />
           <Text accessibilityRole="header" style={[type.pageTitle, styles.title, { top: 58 + shift }]}>
@@ -65,7 +75,8 @@ export function TabScreen({ tab, title, subtitle, fab, children }: Props) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.paper },
-  content: { flexGrow: 1 },
+  scroll: { flex: 1, backgroundColor: color.paper },
+  content: { flexGrow: 1, backgroundColor: color.paper },
   footer: { marginTop: 'auto' },
   header: { position: 'absolute', top: 0, left: 0 },
   title: { position: 'absolute', left: size.pageMargin, color: color.ink },
