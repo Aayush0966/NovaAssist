@@ -36,7 +36,8 @@
           "microphonePermission": "NovaAssist uses the microphone to hear spoken commands.",
           "speechRecognitionPermission": "NovaAssist turns spoken commands into text on this device."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
